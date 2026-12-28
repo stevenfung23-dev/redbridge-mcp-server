@@ -1,0 +1,31 @@
+{
+  "name": "redbridge-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP 2025-03-26) server supporting stdio & Streamable HTTP — AI coding ROI FinOps, Open Agentic Web auditing, and MCP config generation.",
+  "type": "module",
+  "bin": {
+    "redbridge-mcp": "./bin/redbridge-mcp.js"
+  },
+  "scripts": {
+    "start": "node ./bin/redbridge-mcp.js",
+    "start:http": "node ./bin/redbridge-mcp.js --http --port 8788",
+    "test": "node --test test/mcp.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "remote-mcp",
+    "claude-code",
+    "cursor",
+    "finops",
+    "agentic-web"
+  ],
+  "author": "RedBridge Studio <hello@redbridgestudio.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stevenfung23-dev/redbridge-mcp-server.git"
+  },
+  "homepage": "https://redbridgestudio.com/mcp-sprint/"
+}
