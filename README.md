@@ -18,7 +18,27 @@ A zero-dependency **Model Context Protocol (MCP `2025-03-26`)** server built by 
 
 ---
 
-## Quick Start
+## Live Public Remote MCP Endpoint (Zero Install)
+
+Connect directly to the hosted Streamable HTTP endpoint on Vercel Fluid Compute:
+- **MCP Endpoint**: `https://redbridge-mcp-server.vercel.app/mcp`
+- **Health Check**: `https://redbridge-mcp-server.vercel.app/health`
+
+Add in one command (Claude Code):
+```bash
+claude mcp add --transport http redbridge https://redbridge-mcp-server.vercel.app/mcp
+```
+
+Or test immediately with `curl`:
+```bash
+curl -X POST https://redbridge-mcp-server.vercel.app/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+---
+
+## Quick Start (Self-Hosted)
 
 ### 1. Run via `stdio` (Claude Code / Cursor / Claude Desktop)
 ```bash
