@@ -56,6 +56,7 @@ export async function handleJsonRpc(msg) {
       error: { code: -32601, message: `Method not found: ${method}` }
     };
   } catch (err) {
+    console.error("redbridge-mcp tool error:", err?.message || err);
     return {
       jsonrpc: "2.0",
       id: id ?? null,
@@ -99,13 +100,24 @@ export function createHttpServer(options = {}) {
       return;
     }
 
-    if (req.method === "GET" && (req.url === "/health" || req.url === "/")) {
+    const pathname = (req.url || "/").split("?")[0];
+
+    if (req.method === "GET" && (pathname === "/health" || pathname === "/" || pathname === "/mcp")) {
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ status: "ok", server: SERVER_INFO, endpoint: "/mcp", tools: TOOLS.map(t => t.name) }));
+      res.end(JSON.stringify({
+        status: "ok",
+        server: SERVER_INFO,
+        transport: "streamable-http",
+        endpoint: "/mcp",
+        tools: TOOLS.map(t => ({ name: t.name, description: t.description })),
+        claude_code_add: "claude mcp add --transport http redbridge https://redbridge-mcp-server.vercel.app/mcp",
+        repository: "https://github.com/stevenfung23-dev/redbridge-mcp-server",
+        studio: "https://redbridgestudio.com/mcp-sprint/"
+      }));
       return;
     }
 
-    if (req.method === "POST" && req.url.startsWith("/mcp")) {
+    if (req.method === "POST" && pathname === "/mcp") {
       if (bearerToken) {
         const auth = req.headers.authorization || "";
         if (auth !== `Bearer ${bearerToken}`) {
@@ -132,7 +144,8 @@ export function createHttpServer(options = {}) {
             res.end(JSON.stringify(reply));
           }
         }
-      } catch {
+      } catch (err) {
+        console.error("redbridge-mcp parse error:", err?.message || err);
         res.writeHead(400, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }));
       }
@@ -143,3 +156,5 @@ export function createHttpServer(options = {}) {
     res.end(JSON.stringify({ error: "Not found. POST JSON-RPC 2.0 to /mcp" }));
   });
 }
+
+export default createHttpServer();
